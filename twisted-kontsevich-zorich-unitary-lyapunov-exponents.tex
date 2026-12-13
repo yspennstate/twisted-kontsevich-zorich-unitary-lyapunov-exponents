@@ -51,7 +51,7 @@ Let $S$ be a closed oriented surface of genus $g\ge2$, let $K$ be a compact conn
 \[
  \mathcal X_K(S)=\operatorname{Hom}(\pi_1S,K)/K
 \]
-determines the local system $L_\rho$ associated to $R\circ\rho$. Fix a torsion class $c\in\pi_1(K)$ and use normalized Goldman volume $\eta_c$ on the principal stratum of this topological type. The analytic facts about this measure are recalled in Section~\ref{sec:char}.
+determines the local system $L_\rho$ associated to $R\circ\rho$. Fix a torsion class $c\in\pi_1(K)$ and use normalized Goldman volume $\eta_c$~\cite{Goldman84,Goldman97} on the principal stratum of this topological type. The analytic facts about this measure are recalled in Section~\ref{sec:char}.
 
 Let $\mathcal C$ be any connected component of a unit-area stratum of Abelian differentials. In marked charts take the product of an $\G$-invariant probability $\mu$ on $\mathcal C$ and $\eta_c$. Transition maps act on characters by changes of marking, preserving this law. At orbifold points use the pushforward of the product on a finite marked cover. Denote the resulting invariant probability by $\nu_c$. Throughout the paper \emph{invariant} means invariant under the entire horizontal $\G$ action unless a subgroup is specified. The horizontal action fixes the character in marked coordinates. We use flat transport on
 \[
@@ -86,9 +86,9 @@ A finite displacement can expand a vector that has zero asymptotic growth. The i
 The second step is geometric. The rank can be detected at a single character and a single pair of points, since it transfers to almost every character by real analyticity on the connected locus of Lemma~\ref{lem:good}. We choose the character to leave many periods along cylinders unconstrained. Section~\ref{sec:cyl} counts these periods and Section~\ref{sec:base} applies the count to the support of the base measure.
 
 \subsection*{Context}
-For ordinary cohomology, Forni's cylinder criterion~\cite{Forni} and the work of Forni, Matheus and Zorich~\cite{FMZ} relate the spectrum to geometry and Hodge variation. Filip's results on Hodge symmetry and zero exponents~\cite{Filip1,Filip2} motivate our use of the span of determinant lines. In particular the ordinary infinitesimal rank bound in~\cite[Theorem 5.4]{Filip2} concerns a derivative. Here we use the maximum rank of a difference of planes along an entire marked disk, and prove the needed symmetry on that disk.
+For ordinary cohomology and Masur--Veech measure, Forni~\cite{ForniD} proved that the Kontsevich--Zorich exponents are nonzero, and Avila and Viana~\cite{AV} proved that the spectrum is simple. Eskin, Kontsevich and Zorich~\cite{EKZ} computed the sum of the exponents. Forni's cylinder criterion~\cite{Forni} and the work of Forni, Matheus and Zorich~\cite{FMZ} relate the spectrum to geometry and Hodge variation. Filip's results on Hodge symmetry and zero exponents~\cite{Filip1,Filip2} motivate our use of the span of determinant lines. In particular the ordinary infinitesimal rank bound in~\cite[Theorem 5.4]{Filip2} concerns a derivative. Here we use the maximum rank of a difference of planes along an entire marked disk, and prove the needed symmetry on that disk.
 
-Forni~\cite{ForniT} established the twisted Hodge norm estimate for line coefficients in the study of effective weak mixing. Rajabzadeh and Safaee~\cite{RS,RS2} proved top positivity for twisted interval exchange cocycles and studied their invariant structures and zero exponents. Forni and Goldman~\cite{FG} studied the character variety extension. Forni, Goldman, Lawton and Matheus~\cite{FGLM} treated nonvanishing for adjoint $\mathrm{SU}(2)$ twists on special closed orbits. These results make it important to specify both the coefficient system and the invariant law.
+Avila and Forni~\cite{AF} proved that almost every interval exchange transformation that is not a rotation, and almost every translation flow on a surface of genus at least two, is weakly mixing. Forni~\cite{ForniT} established the twisted Hodge norm estimate for line coefficients in the study of effective weak mixing. Rajabzadeh and Safaee~\cite{RS,RS2} proved top positivity for twisted interval exchange cocycles and studied their invariant structures and zero exponents. Forni and Goldman~\cite{FG} studied the character variety extension. Forni, Goldman, Lawton and Matheus~\cite{FGLM} treated nonvanishing for adjoint $\mathrm{SU}(2)$ twists on special closed orbits. These results make it important to specify both the coefficient system and the invariant law.
 
 We work with absolute cohomology of a closed surface. Independent group labels on an interval exchange need not satisfy the surface relation. The argument requires no identification of that model with closed-surface characters. No uniform gap over the unitary dual or assertion of simplicity is included in Theorem~\ref{thm:main}.
 
@@ -494,13 +494,22 @@ The proof was developed and written by fifty OpenAI Codex agents at the Ultra re
 
 \begin{thebibliography}{99}
 
+\bibitem{AF}
+A.~Avila and G.~Forni, \emph{Weak mixing for interval exchange transformations and translation flows}, Ann. of Math. (2) \textbf{165} (2007), 637--664. \url{https://doi.org/10.4007/annals.2007.165.637}
+
 \bibitem{AGY}
 A.~Avila, S.~Gou\"ezel and J.-C.~Yoccoz,
 \emph{Exponential mixing for the Teichm\"uller flow}.
 \href{https://arxiv.org/abs/math/0511614}{\mbox{arXiv:math/0511614}}.
 
+\bibitem{AV}
+A.~Avila and M.~Viana, \emph{Simplicity of Lyapunov spectra: proof of the Zorich--Kontsevich conjecture}, Acta Math. \textbf{198} (2007), 1--56. \url{https://doi.org/10.1007/s11511-007-0012-1}
+
 \bibitem{Bredon}
 G.~E.~Bredon, \emph{Introduction to Compact Transformation Groups}, Pure and Applied Mathematics 46, Academic Press, 1972.
+
+\bibitem{EKZ}
+A.~Eskin, M.~Kontsevich and A.~Zorich, \emph{Sum of Lyapunov exponents of the Hodge bundle with respect to the Teichm\"uller geodesic flow}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{120} (2014), 207--333. \url{https://doi.org/10.1007/s10240-013-0060-3}
 
 \bibitem{EMM}
 A.~Eskin, M.~Mirzakhani and A.~Mohammadi,
@@ -514,6 +523,9 @@ S.~Filip, \emph{Semisimplicity and rigidity of the Kontsevich--Zorich cocycle}.
 \bibitem{Filip2}
 S.~Filip, \emph{Zero Lyapunov exponents and monodromy of the Kontsevich--Zorich cocycle}.
 \href{https://arxiv.org/abs/1410.2129}{\mbox{arXiv:1410.2129}}.
+
+\bibitem{ForniD}
+G.~Forni, \emph{Deviation of ergodic averages for area-preserving flows on surfaces of higher genus}, Ann. of Math. (2) \textbf{155} (2002), 1--103. \url{https://doi.org/10.2307/3062150}
 
 \bibitem{Forni}
 G.~Forni, \emph{A geometric criterion for the non-uniform hyperbolicity of the Kontsevich--Zorich cocycle}.
@@ -536,6 +548,12 @@ G.~Forni, W.~M.~Goldman, S.~Lawton and C.~Matheus,
 G.~Forni, C.~Matheus and A.~Zorich,
 \emph{Lyapunov spectrum of invariant subbundles of the Hodge bundle}.
 \href{https://arxiv.org/abs/1112.0370}{\mbox{arXiv:1112.0370}}.
+
+\bibitem{Goldman84}
+W.~M.~Goldman, \emph{The symplectic nature of fundamental groups of surfaces}, Adv. Math. \textbf{54} (1984), 200--225. \url{https://doi.org/10.1016/0001-8708(84)90040-9}
+
+\bibitem{Goldman97}
+W.~M.~Goldman, \emph{Ergodic theory on moduli spaces}, Ann. of Math. (2) \textbf{146} (1997), 475--507. \url{https://doi.org/10.2307/2952454}
 
 \bibitem{HL}
 N.-K.~Ho and C.-C.~M.~Liu, \emph{Connected components of the space of surface group representations II}.
