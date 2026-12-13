@@ -8,4 +8,4 @@ Let a flat connection with compact connected structure group on a closed surface
 
 Paper: [twisted-kontsevich-zorich-unitary-lyapunov-exponents.pdf](twisted-kontsevich-zorich-unitary-lyapunov-exponents.pdf)
 
-DOI: [10.5281/zenodo.25155255](https://doi.org/10.5281/zenodo.25155255)
+DOI: [10.5281/zenodo.25160323](https://doi.org/10.5281/zenodo.25160323)
