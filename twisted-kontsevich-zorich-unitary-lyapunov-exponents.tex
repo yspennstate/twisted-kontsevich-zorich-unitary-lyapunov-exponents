@@ -1,0 +1,576 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathrm{SL}_2(\R)}
+\newcommand{\U}{\mathrm U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ad}{\operatorname{adj}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\cI}{\mathcal I}
+\title[Twisted Lyapunov exponents]{Nonvanishing of Lyapunov exponents for compact unitary twists of the Kontsevich--Zorich cocycle}
+\date{December 13, 2026}
+\author{Joshua Paik}
+\address{Independent researcher}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\begin{document}
+\begin{abstract}
+Let a flat connection with compact connected structure group on a closed surface be sampled from Goldman volume in any flat topological type. For every nontrivial irreducible unitary representation we prove nonvanishing of the entire twisted spectrum over Masur--Veech measure on each connected component of each Abelian stratum of genus at least two. For an arbitrary $\G$-invariant base probability the top exponent is strictly between zero and one, and in genus two the full nonvanishing conclusion persists. The proof counts positive exponents by the maximum rank of a finite displacement of the Hodge plane along the Teichm\"uller disk. This reduces nonvanishing to a period calculation on a surface with parallel cylinders and avoids an ergodicity assumption on the extension.
+\end{abstract}
+\maketitle
+
+\section{The question and the statements}
+
+Let $S$ be a closed oriented surface of genus $g\ge2$, let $K$ be a compact connected Lie group, and let $R:K\to\U(V)$ be a nontrivial irreducible complex unitary representation. Write $d=\dim_{\C}V$ and $n=(g-1)d$. A character $[\rho]$ in
+\[
+ \mathcal X_K(S)=\operatorname{Hom}(\pi_1S,K)/K
+\]
+determines the local system $L_\rho$ associated to $R\circ\rho$. Fix a torsion class $c\in\pi_1(K)$ and use normalized Goldman volume $\eta_c$ on the principal stratum of this topological type. The analytic facts about this measure are recalled in Section~\ref{sec:char}.
+
+Let $\mathcal C$ be any connected component of a unit-area stratum of Abelian differentials. In marked charts take the product of an $\G$-invariant probability $\mu$ on $\mathcal C$ and $\eta_c$. Transition maps act on characters by changes of marking, preserving this law. At orbifold points use the pushforward of the product on a finite marked cover. Denote the resulting invariant probability by $\nu_c$. Throughout the paper \emph{invariant} means invariant under the entire horizontal $\G$ action unless a subgroup is specified. The horizontal action fixes the character in marked coordinates. We use flat transport on
+\[
+                     H_\rho=H^1(S;L_\rho)
+\]
+and the Hodge norm at the moving complex structure. The flow is $a_t=\diag(e^t,e^{-t})$, so the tautological exponent in ordinary cohomology is one. The problem posed by Joshua Paik asks whether the top exponent of this twisted cocycle can be positive for each nontrivial compact connected Lie group. In the setting above the following statement applies to every nontrivial irreducible representation.
+
+\begin{thm}\label{thm:main}
+For every $\mu$ as above, $0<\lambda_1<1$ almost surely for $\nu_c$. If $\mu$ is Masur--Veech probability or if $g=2$, the complete complex spectrum, counted with multiplicities, almost surely satisfies
+\[
+ 1>\lambda_1\ge\cdots\ge\lambda_n>0>
+       -\lambda_n\ge\cdots\ge-\lambda_1>-1.
+\]
+Both conclusions hold simultaneously for all nontrivial irreducible $R$. They also hold for nonempty finite direct sums without a trivial summand, with $d$ the total dimension.
+\end{thm}
+
+For instance, in genus two the defining representation of $\mathrm{SU}(2)$ gives $(\lambda,\lambda,-\lambda,-\lambda)$ with $0<\lambda<1$ even for arbitrary $\mu$. The commuting antiunitary operator of square $-1$ forces even complex multiplicities, as is seen either on singular spaces or on Oseledets spaces. More generally the argument will give a lower bound on the number of positive exponents for an ergodic invariant base law with Goldman conditionals whenever the base support contains a surface with several independent parallel cylinders.
+
+The rank criterion below uses the period plane at two points of a disk. Its proof uses the whole disk even when an infinitesimal calculation supplies a witness. We allow invariant probabilities with singular conditional measures in the criterion itself. Work where $H^0(S;L_\rho)=0$ and the character is principal. In flat coordinates on the marked disk through $x=(X,[\rho])$, write $H^+_y$ for the holomorphic half of the cohomology at $y$. Let
+\[
+ q(x)=\max_{y,z\in\D_x}\bigl(n-\dim(H^+_y\cap H^+_z)\bigr)
+\]
+where $\D_x$ denotes the marked disk through $x$. This integer is independent of the center and marking.
+
+\begin{thm}\label{thm:rank}
+For any horizontal $\G$-invariant probability on this locus, the number of strictly positive complex Lyapunov exponents is $q(x)$ almost everywhere. The multiplicity of zero is $2(n-q(x))$.
+\end{thm}
+
+\subsection*{Proof strategy}
+A finite displacement can expand a vector that has zero asymptotic growth. The issue is to turn the rank of such a displacement into a lower bound on the number of positive exponents. Section~\ref{sec:span} proves that the linear span of the determinant lines along almost every disk respects the Hodge grading at every center. In Section~\ref{sec:flags} this symmetry rules out vanishing angular growth on a quotient of nested null spaces whenever the rank exceeds the number of directions removed. Random rotations then give a lower bound on the corresponding sum of exponents.
+
+The second step is geometric. The rank can be detected at a single character and a single pair of points, since it transfers to almost every character by real analyticity on the connected locus of Lemma~\ref{lem:good}. We choose the character to leave many periods along cylinders unconstrained. Section~\ref{sec:cyl} counts these periods and Section~\ref{sec:base} applies the count to the support of the base measure.
+
+\subsection*{Context}
+For ordinary cohomology, Forni's cylinder criterion~\cite{Forni} and the work of Forni, Matheus and Zorich~\cite{FMZ} relate the spectrum to geometry and Hodge variation. Filip's results on Hodge symmetry and zero exponents~\cite{Filip1,Filip2} motivate our use of the span of determinant lines. In particular the ordinary infinitesimal rank bound in~\cite[Theorem 5.4]{Filip2} concerns a derivative. Here we use the maximum rank of a difference of planes along an entire marked disk, and prove the needed symmetry on that disk.
+
+Forni~\cite{ForniT} established the twisted Hodge norm estimate for line coefficients in the study of effective weak mixing. Rajabzadeh and Safaee~\cite{RS,RS2} proved top positivity for twisted interval exchange cocycles and studied their invariant structures and zero exponents. Forni and Goldman~\cite{FG} studied the character variety extension. Forni, Goldman, Lawton and Matheus~\cite{FGLM} treated nonvanishing for adjoint $\mathrm{SU}(2)$ twists on special closed orbits. These results make it important to specify both the coefficient system and the invariant law.
+
+We work with absolute cohomology of a closed surface. Independent group labels on an interval exchange need not satisfy the surface relation. The argument requires no identification of that model with closed-surface characters. No uniform gap over the unitary dual or assertion of simplicity is included in Theorem~\ref{thm:main}.
+
+\section{The marked disk and the metric}\label{sec:metric}
+
+We may add a choice of zero and a full level-three homology marking to the total space to remove orbifold stabilizers and lift any invariant probability by uniform counting on the finite fibers. Indeed a finite-order integral matrix congruent to the identity modulo three is the identity, by reducing to prime order and expanding the first nonzero power of three in the difference. A nonidentity conformal automorphism acting trivially on homology would have negative Lefschetz number despite isolated fixed points of positive index.
+
+Choose marked charts and local character slices measurably from countable covers. For changes of marking fix representatives of the countably many outer automorphisms. Changing by an inner automorphism is compensated by holonomy along the change of base point. Conjugators modulo the center are determined in the principal bundle and admit local sections. Two choices of conjugator between the same principal representatives differ by the center of $K$, acting on $V$ by unitary scalars. Thus all the subspaces, norms and complex volume ratios below are intrinsic. For the multiplicative ergodic theorem choose measurable lifts at time one and iterate them. Products and any directly chosen lift of transport differ only by scalar phases. The norm estimates below bound the change of each singular logarithm in the fractional part of time by one.
+
+Flat unitarity and $H^0(S;L_\rho)=0$ imply that there are no holomorphic sections of the coefficient bundle or its dual. Indeed the integrated flat Bochner identity makes such sections parallel. Duality, Riemann--Roch and Hodge theory give a decomposition
+\[
+ H=H^+\oplus H^-,
+ \qquad H^+=H^{1,0}(S;L_\rho),\quad H^-=H^{0,1}(S;L_\rho),
+ \qquad \dim H^\pm=n .
+\]
+The flat Hermitian intersection form $Q$, with sign positive on $H^+$, is given on the diagonal by $i\int_S\sum_j\alpha_j\wedge\overline{\alpha_j}$ in unitary flat frames. We use matrix Hermitian products conjugate linear in the first slot. In an adapted Hodge orthonormal basis $Q$ has matrix $J=\diag(I,-I)$. Its positive and negative restrictions, with the sign of the latter reversed, give the Hodge metric.
+
+In a translation coordinate $w$ use the marked disk $w\mapsto w+z\bar w$, $|z|<1$, suppressing common complex scalars. The endpoint of rotation by $\theta$ followed by $a_t$ has $z=e^{-2i\theta}\tanh t$. Recentering at $z_0$ gives a holomorphic disk automorphism, as seen by writing the same expression using $w_0=w+z_0\bar w$. In a fixed flat trivialization the positive plane is the graph of a matrix
+\[
+ Z(z):H^+_0\longrightarrow H^-_0,\qquad Z(0)=0,\qquad \norm{Z(z)}<1.
+\]
+Indeed its projection to $H^+_0$ is an isomorphism by positivity.
+
+\begin{lem}\label{lem:period}
+The map $Z$ is holomorphic. If $s_1\ge\cdots\ge s_n$ are the nonnegative logarithms of the singular values of flat transport from the center, then
+\[
+ s_j=\operatorname{artanh}\sigma_j(Z(z)).
+\]
+The other logarithms are $-s_n,\ldots,-s_1$. For $t>0$, $s_1(a_t,x)<t$ on the locus under consideration.
+\end{lem}
+\begin{proof}
+Here is a direct formula for the graph. In the initial complex structure let $M$ carry $f\,dw$ to $f\,d\bar w$ on the spaces of square-integrable forms in translation coordinates. It is unitary between the two type spaces. Let $P_-$ be harmonic projection on negative forms and define $U(b+\bar\partial u)=\partial u$ for $b\in H^-_0$ and $u$ a Sobolev section of order one. Dolbeault decomposition gives this orthogonal splitting. Stokes' formula and flat unitarity give $\norm{\partial u}=\norm{\bar\partial u}$, so $U$ is a contraction. For $a\in H^+_0$ put $\alpha=(I-zUM)^{-1}a$ and write $zM\alpha=b+\bar\partial u$. Then
+\[
+ \alpha+zM\alpha=a+b+\nabla u,\qquad
+ Z(z)=zP_-M(I-zUM)^{-1}|_{H^+_0}.
+\]
+For the second identity, the form on the left is weakly closed and has positive type in the new coordinate. In a flat frame it is therefore holomorphic there. At a zero of order $m$, the change of root coordinates is a lift under the $(m+1)$-power map of the real linear map $w\mapsto w+z\bar w$. It is homogeneous of degree one with smooth positive radial factor and angular diffeomorphism, hence bi-Lipschitz locally, with bi-Lipschitz inverse. Composition with this change preserves first-order Sobolev sections locally by smooth approximation and the change of variables formula. The form $a+b$ has local smooth primitives in flat frames. Transporting these primitives with $u$ preserves their parallel differences on overlaps and hence the marked cohomology class. More explicitly, if $a+b=\nabla f_i$ locally, then $f_i+u$ in the new chart has zero weak antiholomorphic derivative. Weyl's lemma gives holomorphy across the zeros. Dimension gives the whole graph, and its formula proves holomorphy.
+
+Choose singular frames of $Z$ independently in the two initial halves. Each two-dimensional pair is transformed by a $Q$-isometry with diagonal $\cosh s_j$ and off-diagonal $\sinh s_j$, where $\tanh s_j=\sigma_j(Z)$. The new norm in flat coordinates applies the inverse of this matrix. Its singular values are $e^{\pm s_j}$, proving the formula. The scalar Schwarz lemma applied to matrix elements gives $\norm{Z(z)}\le |z|$. Equality at a nonzero point would imply $\norm{Z'(0)}=1$. Since $Z'(0)=P_-M|_{H^+_0}$, equality forces some nonzero harmonic form $f\,dw$ to have $f\,d\bar w$ harmonic too. Its coefficient is both holomorphic and antiholomorphic, hence parallel in the translation charts and globally parallel by continuation. This contradicts $H^0(S;L_\rho)=0$.
+\end{proof}
+
+In particular Oseledets' integrability conditions hold in both directions. The one-step deficit $1-s_1(a_1,x)$ is strictly positive and bounded. Its Birkhoff average is positive almost everywhere, since the conditional expectation of a positive function is positive almost everywhere. Subadditivity therefore gives $\lambda_1<1$.
+
+\section{The span of determinant lines}\label{sec:span}
+
+For each marked disk use flat coordinates on $H$ and put
+\[
+ \mathcal W=\operatorname{span}_{z\in\D}\bigwedge\nolimits^n H^+_z
+ \ \subset\ \bigwedge\nolimits^n H .
+\]
+This span is independent of the center. It is a measurable equivariant family, of possibly varying dimension. Indeed one can take $z$ in a countable dense subset and choose an independent spanning list by successively testing ranks. Deck transformations preserve the construction because the entire marked disk enters it.
+
+\begin{lem}\label{lem:phases}
+For almost every starting point of any invariant probability as in Theorem~\ref{thm:rank}, at every center $y$ of its disk and for every $|s|=1$,
+\[
+                   \bigwedge\nolimits^n(P_y^++sP_y^-)\,\mathcal W=\mathcal W ,
+\]
+where $P_y^\pm$ project to the Hodge halves along each other.
+\end{lem}
+\begin{proof}
+For a fixed subspace $W$ of $\bigwedge^n H$ let $u(z)$ denote the logarithmic change in its complex volume between $0$ and $z$, using the exterior metric. We first compute its Laplacian. At a recentered origin put $D=Z'(0)$ and
+\[
+ N=\begin{pmatrix}0&0\\ D&0\end{pmatrix},\qquad
+ P^+=\begin{pmatrix} I\\ Z\end{pmatrix}(I-Z^*Z)^{-1}(I,-Z^*),\qquad h=J(2P^+-I).
+\]
+The matrix $h$ represents the moving metric on $H$. Differentiation at the origin gives
+\[
+ h_z=-2N,\quad h_{\bar z}=-2N^*,\quad h_{z\bar z}=2(N^*N+NN^*).
+\]
+In particular the mixed coefficient of $\log h$ vanishes at the origin. The logarithm of the exterior metric is obtained by applying the differential of the exterior representation to $\log h$, as follows by exponentiation. Write $T$ for the image of $N$ under this differential. If $P$ is orthogonal projection to $W$ at this origin, we obtain
+\begin{equation}\label{eq:curv}
+ \partial_z\partial_{\bar z}u
+     =\norm{(I-P)TP}_{\rm HS}^2+\norm{(I-P)T^*P}_{\rm HS}^2 .
+\end{equation}
+Indeed, in a fixed orthonormal column frame $B$ of $W$, differentiate $\frac12\log\det(B^*(\bigwedge^n h)B)$. The mixed derivative gives the trace of $P(T^*T+TT^*)P$ minus twice the squared Hilbert--Schmidt norm of $PTP$. The same calculation after recentering changes the reference volume by a constant. Thus $u$ is subharmonic on the entire disk.
+
+Apply this to $W=\mathcal W$. Let $b(g,x)$ be its log volume change under $g\in\G$. This is an additive cocycle, bounded for a matrix of Cartan parameter $t$ by $nt\binom{2n}n$. The integral of $b(g,\cdot)$ is additive in $g$ by invariance. It vanishes on rotations and on $a_t$ since a quarter turn conjugates $a_t$ to its inverse. Hence every circular mean of $u$ integrates to zero. Each such mean is nonnegative since $u(0)=0$. For almost every $x$ the means vanish simultaneously at a sequence of radii increasing to one. By the mean-value formula for the Laplacian, $\Delta u$ vanishes throughout each of these disks.
+
+Consequently the infinitesimal actions of $N$ and $N^*$ separately preserve $\mathcal W$ at every recentered point by~\eqref{eq:curv}. For fixed $s$ let $C_y=P_y^++sP_y^-$. In a fixed flat frame adapted at the point of differentiation, $dP^+=N\,dz-N^*\,d\bar z$, and therefore
+\[
+ C_y^{-1}d C_y=(1-s)(s^{-1}N\,dz-N^*\,d\bar z).
+\]
+It follows that the plane $(\bigwedge^n C_y)\mathcal W$ is constant as $y$ varies. Indeed its derivative into the quotient by that plane vanishes. The plane contains $\bigwedge^n H_y^+$ for every $y$ and therefore contains $\mathcal W$. Equality follows by dimensions.
+\end{proof}
+
+We will use a consequence concerning the choice of center. At $y$ grade $\bigwedge^n H$ by the number $j$ of factors in $H^-_y$. Each grading projector is a Fourier coefficient of $\bigwedge^n C_y$ and preserves $\mathcal W$. Its trace on that fixed span is a continuous integer function of $y$, hence constant. Graph determinant coordinates of grade $j$ are signed $j$-rowed minors of the graph matrix. Thus on almost every disk the largest grade present in $\mathcal W$ is the maximum rank of the centered graph as the endpoint varies, for \emph{every} center. By the definition of $q$ this common integer is $q(x)$. Independently, $q$ is measurable by taking the supremum over countably many pairs of disk parameters, and is invariant by recentering.
+
+\section{Growth of null flags}\label{sec:flags}
+
+A null subspace is one on which the entire restriction of $Q$ vanishes. For $0\le k<n$ consider nested null spaces of dimensions $k,n$. In adapted orthonormal frames every such flag is given by the first $k$ and all $n$ columns of
+\[
+       2^{-1/2}\begin{pmatrix} U\\ V_0\end{pmatrix},
+                   \qquad U,V_0\in\U(n).
+\]
+Indeed the positive and negative projections have the same Gram matrix, so each is an isometry times $2^{-1/2}$. Let $L_j$ be the log volume change on the $j$-space, with $L_0=0$, and set $B=V_0^*ZU$. Projection to the positive graph gives the transported Gram matrix on the maximal plane,
+\begin{equation}\label{eq:gram}
+ G=(I-B)(I-B^*B)^{-1}(I-B^*).
+\end{equation}
+To see this, in the rotated frames the null columns have the form $(I,I)^{\mathsf T}/\sqrt2$. Their projection to the graph has first coordinate $(I-B^*B)^{-1}(I-B^*)/\sqrt2$. Their Gram matrix is twice the $Q$-Gram matrix of this projection, by nullity. The smaller Gram matrix is the first $k$ principal block of $G$.
+
+Write $\operatorname{Re}A=(A+A^*)/2$. An elementary multiplication gives
+\[
+ G^{-1}=\operatorname{Re}\big((I+B)(I-B)^{-1}\big)
+       =(I-B)^{-1}+(I-B^*)^{-1}-I .
+\]
+Let $E:\C^{n-k}\to\C^n$ include the last coordinates. The complementary minor identity gives
+\begin{equation}\label{eq:tail}
+              L_n-L_k=-\tfrac12\log\det(E^*G^{-1}E).
+\end{equation}
+At fixed $t>0$ denote by $b_{k,t}(x)$ the minimum, over the initial flags, of the angular mean of~\eqref{eq:tail} at radius $\tanh t$. It is measurable by continuity on a compact parameter space and use of countable dense sets in measurable frames.
+
+\begin{lem}\label{lem:gain}
+One has $0\le b_{k,t}(x)\le(n-k)t$. At every point on a disk satisfying Lemma~\ref{lem:phases}, $q(x)>k$ implies $b_{k,t}(x)>0$.
+\end{lem}
+\begin{proof}
+The eigenvalues of $G$ lie in $[e^{-2t},e^{2t}]$ by the speed estimate. The same holds for the compression of its inverse, giving the upper bound. The compressed matrix in~\eqref{eq:tail} is positive Hermitian, harmonic entry by entry and equal to the identity at zero. Strict convexity of negative log determinant gives a nonnegative mean. Equality for a minimizing flag would force the matrix to equal the identity on the circle, hence throughout its interior. The holomorphic matrix $E^*(I-B)^{-1}E$ would then have constant Hermitian part there. Applying the scalar assertion to quadratic forms and polarizing gives
+\[
+                  E^*(I-B)^{-1}E=I_{n-k}
+\]
+on the entire disk by continuation.
+
+After multiplication by $\det(I-B)$ each entry of this identity is a linear relation on the wedge of the columns of $\left(\begin{smallmatrix}I\\ B\end{smallmatrix}\right)$. Indeed the determinant and each cofactor of $I-B$ expand as linear combinations of minors of $B$, including the constant minor. The frame change by $U,V_0$ is fixed. Thus the relations hold on the whole span $\mathcal W$. Lemma~\ref{lem:phases} extends them to the graphs of $sB$ for every $|s|=1$. Since $\norm B<1$, expanding the inverse on that circle gives
+\[
+                         E^* B^j E=0,\qquad j\ge1 .
+\]
+For a fixed endpoint let $F=\sum_{j\ge1}B^j\im E$. Then $F\perp\im E$ and $B(\im E\oplus F)\subset F$. Rank-nullity gives $\dim\ker B\ge n-k$. Hence every centered graph has rank at most $k$, contrary to the last conclusion of Section~\ref{sec:span}. Compactness converts strict positivity for each flag to positivity of the minimum.
+\end{proof}
+
+\subsection*{From angular means to exponents}
+Write $S_j$ for the sum of the first $j$ singular logarithms, $S_0=0$. In the following proposition $\xi$ is any invariant probability on the locus of Theorem~\ref{thm:rank}. Denote the upper half of the Lyapunov spectrum, including zeros, by $\lambda_1,\dots,\lambda_n$.
+
+\begin{prop}\label{prop:variational}
+For $0\le k<n$,
+\[
+ \int\sum_{j=k+1}^n\lambda_j\,d\xi
+ =\sup_{t>0}\frac{\int b_{k,t}\,d\xi}{\log\cosh t}
+ =\lim_{t\to\infty}\frac{\int b_{k,t}\,d\xi}{\log\cosh t}.
+\]
+For $k=0$ the quotient is constant and equals
+$\int\norm{Z_x'(0)}_{\rm HS}^2\,d\xi(x)$.
+\end{prop}
+\begin{proof}
+Fix $t>0$. Start with $x$ of law $\xi$ and independent Haar frames $U,V_0$. Take $m$ independent uniform rotations, each followed by $a_t$, transporting the flag and using orthonormal frames adapted to its two spaces at each step. The volume changes add. Conditional on the past, the angular estimate applies to the incoming flag, and the base at every step has law $\xi$. Thus for the product $M$,
+\begin{equation}\label{eq:steps}
+                 \E(L_n(M)-L_k(M))\ \ge\ m\int b_{k,t}\,d\xi .
+\end{equation}
+Here and below the fiber transport is along the realized product. The starting flag can be generated by independent auxiliary random variables in chosen frames. The path in the base does not depend on this flag.
+
+For any fixed path and $j\le n$ a top right singular $j$-plane may be chosen null by the two-dimensional description in Lemma~\ref{lem:period}, pairing also any zero boosts. Project the initial exterior unit vector onto the determinant of this plane. If $O_j$ is the overlap matrix of orthonormal frames, then
+\[
+        0\le S_j-L_j\le\min\{2jmt,-\log|\det O_j|\}.
+\]
+The distribution of $|\det O_j|$ under the initial frames is independent of the path by transitivity of $\U(n)\times\U(n)$ on the null $j$-planes. It has no atom at zero since the squared determinant is real analytic on a connected group and equals one at matching frames. Writing $Y_j$ for a variable with this fixed negative log overlap law, the expected error divided by $m$ is bounded by $\E\min(2jt,Y_j/m)\to0$. For $j=0$ there is no error.
+
+Let $T$ be the Cartan parameter of the underlying real two-dimensional product. Then $0\le T\le mt$ and
+\[
+                         \E\log\cosh T=m\log\cosh t.
+\]
+Indeed, apply the product to an independent uniform unit vector in $\R^2$. At each step the rotated vector has uniform direction. For a matrix of Cartan parameter $s$ the angular mean of log expansion is $\log\cosh s$, by averaging $\log|\cosh s+e^{2i\theta}\sinh s|$. Computing first stepwise and then conditional on the product proves the formula, so $\E T=m\log\cosh t+O(1)$.
+
+Put $f(s)=\int(S_n-S_k)(a_s,x)\,d\xi(x)$ and $\Lambda=\int\sum_{j=k+1}^n\lambda_j\,d\xi$. For fixed rotation choices, invariance and isometry of rotations reduce the integral for the product to $f(T)$. Oseledets' theorem and the speed bound give $f(s)=s\Lambda+o(s)$. The bound $T\le mt$ implies $\E f(T)=m\Lambda\log\cosh t+o(m)$, by splitting at a fixed large threshold. Combining with~\eqref{eq:steps} proves the upper bound on the quotient.
+
+To obtain the limit, observe from~\eqref{eq:gram} that
+\[
+ L_n=\log|\det(I-B)|+\sum_{j=1}^n\log\cosh s_j .
+\]
+The first term is harmonic with zero angular mean. Since $L_k\le S_k$, for every flag the angular mean of the difference is at least the angular mean of $S_n-S_k$ minus $n\log2$. This lower bound is independent of the flag. Integration yields $\int b_{k,t}\,d\xi\ge f(t)-n\log 2$, proving the limit.
+
+For $k=0$ the angular mean is independent of the flag, giving equality in~\eqref{eq:steps} at every $t$. Letting $t$ tend to zero in the quotient gives the derivative formula. Indeed the mean of $-\frac12\log\det(I-Z^*Z)$ has leading term $\tfrac12t^2\norm{Z_x'(0)}_{\rm HS}^2$, and is bounded by $n\log\cosh t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+At most $q(x)$ of the nonnegative singular logarithms can be positive at any finite time by Lemma~\ref{lem:period}. Hence the same bound holds for the number of positive exponents. Conversely, for any $k<n$ consider the event $q(x)>k$ and $\lambda_{k+1}=0$. Its indicator is invariant under the time-one map modulo null sets. Such an indicator is invariant under $\G$. In fact in the strongly continuous Koopman representation one contracts each of the two unipotent subgroups by conjugation with suitable integer powers of $a_1$. Together they generate $\G$. Strong continuity follows by density of bounded continuous functions for this continuous action with invariant probability. If the event had positive measure its normalized restriction would be invariant. Lemma~\ref{lem:gain} and Proposition~\ref{prop:variational} would give a strictly positive integral of the tail, even though all its exponents vanish on that event. Applying this argument to the finitely many $k$ proves the assertion.
+\end{proof}
+
+In particular, writing $\cI$ for the invariant sigma algebra modulo null sets, one has
+\[
+       \sum_{j=1}^n\lambda_j(x)
+       =\E_\xi\big[\norm{Z_x'(0)}_{\rm HS}^2\mid\cI\big](x)
+       \qquad\textnormal{almost surely}.
+\]
+Indeed the sum is invariant by the same unipotent argument applied to its level sets. Test Proposition~\ref{prop:variational} at $k=0$ on the normalized restriction to each invariant event of positive probability. This is a Hodge integral formula. It does not evaluate the integral in terms of representation-theoretic weights.
+
+\section{The character space and variation in the twist}\label{sec:char}
+
+We give the details needed to move from a specially chosen character to Goldman-almost every character. In particular, an embedding of $K$ into a unitary group does not by itself transfer a full-measure statement from the larger character variety.
+
+\subsection{Flat types and dense representations}
+Write the universal covering group as $\widetilde K=\R^a\times\prod_i K_i$ with simply connected compact simple factors. Fix handle generators with relation $\prod_{\ell=1}^g[a_\ell,b_\ell]=1$ and commutator convention $[A,B]=ABA^{-1}B^{-1}$. The product of commutators of lifts is independent of the lifts. It lies in the covering kernel and has zero vector coordinate. This gives the torsion obstruction $c$ in the orientation convention of this relation. The nonempty types are exactly the torsion types and each such fiber is connected by Ho and Liu~\cite[Section 5, Theorem 17]{HL}.
+
+\begin{lem}\label{lem:pair}
+There are $A,B,C\in K$ with $A,B$ commuting, their lifted commutator equal to $c$, and $\langle A,C\rangle$ dense in $K$. We may take $A$ noncentral in every simple factor of the cover, with dense cyclic image in the abelianization.
+\end{lem}
+\begin{proof}
+In a simple factor choose a maximal torus and let $\widetilde A_i$ represent a Coxeter element $w_i$. This element of the Weyl group has no fixed vector in the torus Lie algebra. Indeed in a product of all simple reflections, used once each, successive changes are multiples of distinct simple coroots. If the total change is zero, every change vanishes by linear independence, putting the original vector in all the simple root kernels. Thus $t\mapsto w_i(t)t^{-1}$ is onto the torus by its invertible differential. Choose $\widetilde B_i$ in the torus giving the prescribed central commutator $c_i$. Use a vector coordinate for $\widetilde A$ projecting to a dense cyclic generator of the abelianization. Projection gives $A,B$ as asserted.
+
+For density, fix a maximal torus $T$ of $K$. Only finitely many Lie subalgebras contain its Lie algebra, by complex root decomposition. A proper one has proper group normalizer since an ideal containing a Cartan subalgebra is full. None of these normalizers contains the entire conjugacy class of $A$. Indeed the closed normal subgroup generated by $A$ contains the image of every simple factor. Commuting $A$ with that factor gives a nonconstant connected set through the identity in the intersection with the factor, and the resulting normal Lie algebra is full by simplicity. Together with $T$ these images generate $K$. The inverse images of the finitely many normalizers under $u\mapsto uAu^{-1}$ are proper real analytic subsets of the connected group. Choose a conjugate outside their union and pair it with a dense cyclic generator of $T$. The Lie algebra of the closed group generated by the pair contains the torus algebra and is normalized by the chosen conjugate. It must be full. Conjugating back gives $C$. This density argument only used noncentrality in the simple factors. For a torus the torus generator alone suffices.
+\end{proof}
+
+Taking the first two handles to $(1,C),(A,B)$ and the others to $(1,1)$ gives a dense representation in the prescribed type. In particular its stabilizer is the center and $H^0(S;L_\rho)=0$.
+
+\subsection{A connected full-measure locus}
+We use Huebschmann's orbit-type results~\cite[Theorems 1.2, 1.4, 1.7, 2.3, Corollary 1.5 and Lemma 2.4]{Hue}. In a fixed flat type the moduli space has a connected open dense stratum by stabilizer type, of finite symplectic volume. The holonomy description identifies stabilizers with centralizers and the symplectic pairing with the integrated wedge product on twisted cohomology, using the same invariant inner product on $\mathfrak k$. For smooth compatibility on the principal stratum use the holonomy diffeomorphism and its differential by twisted integration~\cite[Theorem 3.8 and (7.11)]{Hue2}, followed by the de Rham cup-product identification. In the connection description, the central curvature of a central Yang--Mills connection vanishes in a flat topological type. Its projection to the abelianization vanishes by degree, and that projection is injective on the central Lie algebra. The central-stabilizer locus is open by the compact slice theorem for the action modulo the center. It meets the dense stratum by Lemma~\ref{lem:pair}, hence equals it by the orbit-type description. We normalize the volume on this stratum.
+
+Let $M$ denote the inverse image of that stratum in the representation space. Set $l=\dim K$ and $a=\dim Z(K)$. The derivative of the relator on $K^{2g}$ has kernel the crossed homomorphisms with coefficients in the adjoint module. Its dimension at each point of $M$ is $(2g-1)l+a$, by surface duality and Euler characteristic, since the invariant space has dimension $a$. Thus the relation is a submersion to $[K,K]$ at these points. The real analytic manifold $M$ is connected because the principal bundle onto the stratum has connected fiber $K/Z(K)$. Local analytic slices can be obtained by a transverse section and the inverse function theorem.
+
+\begin{lem}\label{lem:good}
+The locus $P$ of principal characters of type $c$ with $H^0(S;L_\rho)=0$ is connected, open and of full Goldman measure.
+\end{lem}
+\begin{proof}
+Work first on $M$. Fixed vectors are detected by the kernel of the stacked matrices $R\rho(\gamma)-I$ on the generators, so the exceptional locus is closed. The unit sphere in $V$ has finitely many orbit types for the compact group $K$, by the compact orbit-type theorem~\cite{Bredon}. Thus each representation in the exceptional locus lies in a conjugate of one of finitely many proper stabilizers $H=K_v$. Put $h=\dim H$ and $a_H=\dim(\mathfrak h\cap\mathfrak z(\mathfrak k))$. At a representation into $H$ lying in $M$, the invariant subspace of the adjoint action on $\mathfrak h$ has dimension $a_H$. The same crossed-homomorphism computation bounds the local dimension of the solution set inside $H^{2g}$ by $(2g-1)h+a_H$. More explicitly, impose independent components of the relator differential to obtain a smooth local superset of this dimension. This works also for disconnected $H$.
+
+Conjugation adds at most $l-h$ parameters by using local sections of $K\to K/H$. Hence the exceptional locus is covered by countably many smooth images of codimension at least
+\[
+                   (2g-2)(l-h)+a-a_H\ \ge\ 2 .
+\]
+Here $h<l$ by connectedness and irreducibility. One may view these local supersets in $M$ by projecting a neighborhood in the ambient manifold to $M$ in smooth local coordinates. Such a union has measure zero and cannot disconnect the manifold. For the latter assertion join any two good points by a smooth path and perturb its interior transversely to all the countably many maps. The dimension inequality makes each transverse intersection empty. The endpoints have neighborhoods in the good locus. This proves connectedness upstairs. Passing to bundle charts gives the stated result on the quotient since the Goldman form supplies a smooth positive volume density.
+\end{proof}
+
+\subsection{Transferring a finite witness}
+For a marked differential $X$ set
+\[
+             Q_R(X)=\max_{[\rho]\in P}q(X,[\rho]).
+\]
+This integer descends to the stratum since the mapping class group preserves type and the condition of having no parallel sections. It is invariant under $\G$.
+
+\begin{lem}\label{lem:transfer}
+The function $Q_R$ is lower semicontinuous. At each fixed $X$, $q(X,[\rho])=Q_R(X)$ for $\eta_c$-almost every $[\rho]$. Consequently for $\nu_c$ the positive count equals $Q_R(X)$ almost surely. If $\mu$ is ergodic, this count equals $\max_{\operatorname{supp}\mu}Q_R$ almost surely.
+\end{lem}
+\begin{proof}
+We justify the two regularity facts used here. At any two fixed marked complex structures the Hodge projectors in common flat cohomology coordinates are real analytic in the character on $P$. Use a finite good cover with unitary flat transitions given by word evaluations. Embed the bundles into a fixed trivial sum by multiplying the local coordinates by smooth subordinate weights whose squares sum to one. The projection matrices have blocks given by products of two weights and transition matrices. They depend analytically in every fixed differentiability norm. Nearby orthogonal projections restricted to the initial subbundle identify the bundles, and the flat differential varies analytically in these identifications.
+
+For common cohomology coordinates choose local analytic bases of cocycles modulo coboundaries in the finite \v Cech complex, using constant ranks and Gaussian elimination. Betti numbers are constant by the definition of $P$ and duality. An ordinary partition of unity gives local primitives with prescribed parallel differences, hence analytic closed representatives $\beta$ by differentiation. Their harmonic representatives are
+\[
+       \beta-\nabla(\nabla^*\nabla)^{-1}\nabla^*\beta .
+\]
+Here the adjoint uses a smooth compatible surface metric and the analytically transported fiber metric. The section Laplacian from Sobolev order two to order zero is invertible since the parallel space vanishes. Local analytic dependence of the inverse follows by a Neumann series. Thus the metrics and projectors $(I\pm h^{-1}Q)/2$ are analytic. This computation also gives continuity as the marked complex structure varies. For instance in a small period chart one can vary a differential by smooth closed forms representing a basis of relative cohomology and vanishing near the zeros. Such representatives are obtained by subtracting differentials of cutoff local primitives normalized to vanish at the zeros. The varied real and imaginary parts remain a coframe off the unchanged zero neighborhoods. Their local primitives give the nearby translation structures with the prescribed periods. Apply this construction separately at each of the two endpoints, since a fixed real matrix acts continuously on period coordinates.
+
+Fix any two matrices giving endpoints $y,z$. The rank of $P_y^-P_z^+$ is $n-\dim(H^+_y\cap H^+_z)$. A witness for rank at least $j$ persists on a neighborhood in both variables. Thus $q$ is jointly lower semicontinuous, and $Q_R$ is lower semicontinuous by holding a witnessing character fixed. These finite-valued maxima require no compactness. For a fixed surface and maximizing pair the squared Hilbert--Schmidt norm of the $j$th exterior power of that product, measured in the initial Hodge metric, is analytic in the character and nonzero somewhere for $j=Q_R(X)>0$. Its zero set has measure zero on the connected locus $P$. The case $j=0$ is automatic. Fubini and Theorem~\ref{thm:rank} prove the assertion for the product law. In the ergodic case every nonempty threshold open set meeting the support has positive measure and is invariant, hence has full measure. This proves the last assertion.
+\end{proof}
+
+\section{Parallel cylinders and the period map}\label{sec:cyl}
+
+Let $\gamma_1,\ldots,\gamma_h$ be cores of disjoint cylinders in one direction on $X$, of moduli $M_i$ (height divided by circumference). Put $\Gamma=\coprod_i\gamma_i$ and let $S'$ be the compact surface obtained by cutting $S$ along $\Gamma$. It may be disconnected. Write $V^A$ for the vectors fixed by $R(A)$, with an analogous convention for several elements.
+
+\begin{lem}\label{lem:cut}
+For any $[\rho]\in P$,
+\[
+ q(X,[\rho])\ \ge\ \rk\big(H^1(S;L_\rho)\longrightarrow H^1(\Gamma;L_\rho)\big)
+ =\sum_{i=1}^h\dim V^{\rho(\gamma_i)}-\dim H^0(S';L_\rho).
+\]
+\end{lem}
+\begin{proof}
+Write $\mathcal R$ for restriction and $L=L_\rho$. Circle cohomology is identified with the fixed subspace by projecting the period to the parallel modes. In fact the orthogonal complement of the range of a unitary monodromy minus the identity is its fixed space. Since $H^2(S;L)=0$, exactness for $(S,\Gamma)$ gives
+\[
+ \operatorname{coker}\mathcal R\simeq H^2(S,\Gamma;L)
+ \simeq H^2(S',\partial S';L)\simeq H^0(S';L^*)^* .
+\]
+The middle identification follows by thickening the cores and excising smaller open collars. The last is Poincar\'e--Lefschetz duality. Unitarity gives the asserted dimension.
+
+Rotate to make the cylinders vertical and apply $a_t$, multiplying their moduli by $e^{2t}$. The projected period of a closed representative is constant across a cylinder by Stokes' theorem, using parallel transport in the transverse direction. For the harmonic representative at time $t$, Cauchy--Schwarz on each circle of circumference $\ell$ bounds the squared period by $\ell$ times the tangential energy integrated along that circle. Integrating transversely gives
+\[
+                     \norm{u}_t^2\ \ge\
+                 e^{2t}\sum_i M_i\norm{\mathcal R_i u}^2.
+\]
+The Hodge energy of one-forms is conformally invariant, so these flat coordinates suffice. On a complement to the restriction kernel, of dimension $r=\rk\mathcal R$, the sum controls the squared initial norm from below by a positive multiple if $r>0$. The min--max principle gives at least $r$ singular values strictly greater than one for some finite $t$. Lemma~\ref{lem:period} now gives the claim.
+\end{proof}
+
+\subsection{Choosing the character}
+For each torsion obstruction $u$ define
+\[
+ m_u=\min\big\{\dim V^{A,B}:\ [\widetilde A,\widetilde B]=u,\quad
+    \widetilde A,\widetilde B\in\widetilde K\big\},
+\]
+where $A,B$ denote projections. The set is nonempty by Lemma~\ref{lem:pair}. The identity obstruction is denoted by $1$.
+
+\begin{lem}\label{lem:loss}
+One has $m_u<d/2$ and $m_1\le d/3$. A minimizing pair can be chosen so that $\langle A,C\rangle$ is dense in $K$ for some $C$.
+\end{lem}
+\begin{proof}
+The minimum is an integer and its locus is relatively open by upper semicontinuity of kernel dimension. If a component of $\widetilde A$ is central in a simple factor, perturb it slightly within a maximal torus containing the corresponding component of $\widetilde B$. This preserves the lifted commutator. The density argument of Lemma~\ref{lem:pair} applies to the perturbed element.
+
+Let $F=V^{A,B}$ for a minimizing pair and let $P_F$ denote orthogonal projection. Write $D$ for the differential of $R$. If $X$ is fixed by both adjoint actions, replacing $\widetilde A$ by $\widetilde A\exp(tX)$ leaves the commutator unchanged. For sufficiently small nonzero $t$, simultaneous diagonalization of $R(A)$ and $D(X)$ shows that the new common fixed space is $F\cap\ker D(X)$. Minimality forces $D(X)F=0$. For any $Y$ average its adjoint translates over the compact closure of the subgroup generated by $A,B$. The average $\bar Y$ is fixed by both and
+\[
+                P_F D(Y)P_F=P_F D(\bar Y)P_F=0 ,
+\]
+since the subgroup fixes $F$ pointwise.
+
+For an invariant orthonormal Lie algebra basis put $D_i=D(X_i)$. By Schur's lemma $\sum_i D_i^*D_i=bI$ with $b>0$ by connectedness and nontriviality. Skew-adjointness gives
+\[
+ b\dim F=\sum_i\norm{(I-P_F)D_iP_F}_{\rm HS}^2
+         =\sum_i\norm{P_F D_i(I-P_F)}_{\rm HS}^2
+         \le b(d-\dim F).
+\]
+Equality would make every infinitesimal action off-diagonal relative to $F\oplus F^\perp$. Every bracket would be both diagonal and off-diagonal, hence zero. The connected image would be abelian and $d=1$ by irreducibility, impossible in equality.
+
+For the identity obstruction take a dense cyclic generator of a maximal torus and the identity. The common fixed space is the zero-weight space $V_0$. For each simple root $\alpha$ choose root operators $E_\alpha,F_\alpha$ in the complexified action with $F_\alpha=E_\alpha^*$. Their commutator acts by zero on $V_0$, so $\norm{E_\alpha v}=\norm{F_\alpha v}$ there. A zero-weight vector killed by all the simple raising operators is killed by the lowering operators as well, hence by the full Lie algebra. There are no such nonzero vectors. Thus $V_0$ injects both into the direct sum of simple-root spaces of $V$ and into that of negative simple-root spaces. These are disjoint from one another and $V_0$, giving $3\dim V_0\le d$. For a torus alone $V_0=0$.
+\end{proof}
+
+\begin{prop}\label{prop:indep}
+If $X$ has $h$ parallel cylinders with homologically independent cores, then
+\[
+ Q_R(X)\ \ge\
+ \begin{cases}
+ hd & 1\le h\le g-2,\\
+ (g-1)d-m_c & h=g-1,\\
+ (g-1)d & h=g .
+ \end{cases}
+\]
+\end{prop}
+\begin{proof}
+Independence implies connected complement, since otherwise the boundary of a component gives a nontrivial relation after cancelling internal pairs of boundaries. By the classification of surfaces we may take these cores to be the first $h$ meridians $a_i$. Cutting along them leaves the uncut handle generators and, up to orientations and choices of paths, the pairs $a_i,b_i a_i^{-1}b_i^{-1}$ as boundary generators. These can be read in a standard handle presentation by cutting the first $h$ one-holed tori into pairs of pants attached to a common sphere with holes.
+
+For $h=g$ use the handles $(1,C),(A,B)$ of Lemma~\ref{lem:pair} and take all others trivial. Since $A,B$ commute in $K$, the cut image is generated by $A$. The sum in Lemma~\ref{lem:cut} is $(g-1)d+\dim V^A$ and the subtracted dimension is exactly $\dim V^A$. This gives the full rank even when the obstruction is nontrivial.
+
+For $h\le g-2$ put the same two handles among the uncut handles and set the rest to the identity. The cut image is dense, so no parallel sections remain on the cut surface. For $h=g-1$ put a minimizing pair $(A,B)$ for $c$ on the sole uncut handle, assign $(1,C)$ to the first cut handle as in Lemma~\ref{lem:loss} and take the others trivial. The cut invariant dimension is $m_c$. In every case the entire image is dense, so the chosen point belongs to $P$, and Lemma~\ref{lem:cut} gives the desired bound.
+\end{proof}
+
+The special choice is important. For example, a line character nontrivial on all the selected cores gives zero restriction rank. What persists under variation of the character is the rank inequality at a finite pair of disk points, by Lemma~\ref{lem:transfer}.
+
+\section{Passing to invariant base measures}\label{sec:base}
+
+If $Y$ is in the $\G$-orbit closure of $X$, invariance and lower semicontinuity give $Q_R(X)\ge Q_R(Y)$. We record a way to obtain two cylinders even when the base support is small.
+
+\begin{lem}\label{lem:two}
+The orbit closure of every $X$ in the stated strata contains a surface with two distinct parallel maximal cylinders. In genus two their cores are independent.
+\end{lem}
+\begin{proof}
+Use the theorem of Smillie and Weiss as stated in~\cite[Theorem 5.1]{Wri} to obtain a horizontally periodic surface in the horocycle closure. Suppose there is just one horizontal cylinder, of circumference $L$ and height $H$. Each horizontal saddle connection occurs once along the top and once along the bottom, since the two sides face opposite ways. There are at least two connections by counting the outgoing rightward separatrices at the zeros. Choose one of length $0<w<L$ with bottom and top starting positions $b,t$ modulo $L$. Shear horizontally by $(b-t)/H$ to align its two copies. The vertical strip over its interior now closes after one traversal. Both edge trajectories meet zeros, giving a maximal vertical cylinder of area $a=wH$ strictly between zero and one.
+
+Rotate it to horizontal and apply the horocycle closure theorem again. As in the opening of the proof of Theorem 1.1 in~\cite{Wri}, horizontal cylinders persist in the periodic limit. Here is a direct argument for the consequence needed. If the limit had one cylinder, trim it to a compact subcylinder of area $>\max(a,1-a)$. This subcylinder persists in nearby surfaces with dimensions and direction tending to its own. Indeed, on a slightly larger regular annulus the developing maps in a marking converge in smooth coordinates on compact sets, as in Lemma~\ref{lem:transfer}. Normalize the varying core period by a complex scalar close to one. Inverting on the smaller strip gives the desired inclusion, equivariantly under one period and hence on the annulus.
+
+In the approximants the sheared cylinder of area $a$ has unchanged horizontal circumference $H$. It meets the large subcylinder by area. A parallel intersection violates maximality since the subcylinder has larger area. A transverse intersection requires the subcylinder's height to be at most $H|\sin\theta|$ for the angle $\theta$ between the directions. Indeed the closed leaf through the intersection crosses the strip in at most one period, by monotonicity of its transverse coordinate while inside. This is impossible as $\theta\to0$.
+
+Each core has nonzero period, hence is nonseparating. If two are dependent their union separates. Otherwise one could cross each once by a loop avoiding the other, giving independence. The two components have two boundary circles each, with genera summing to $g-1$. Neither can be an annulus. Gauss--Bonnet with geodesic boundary would exclude interior zeros there, as all cone deficits are negative. The transverse coordinate would then be single valued, having zero period on the annular generator, and would foliate the annulus by parallel circles. This places both cores in the same maximal cylinder. In genus two two positive genera cannot sum to one.
+\end{proof}
+
+\begin{cor}\label{cor:other}
+For every $X$ the integer $Q_R(X)$ satisfies the bound in the corresponding row of the table.
+\[
+\begin{array}{c|c}
+ g & \mathrm{lower\ bound}\\ \hline
+ 2 & d\\
+ 3 & 2d-m_c-m_1>7d/6\\
+ \ge4 & 2d-m_1\ge5d/3 .
+\end{array}
+\]
+In particular every invariant base probability in genus three gives full nonvanishing for the defining representation of $\mathrm{SU}(N)$, $N\ge2$, with Goldman conditionals.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lem:two} in the orbit closure. Independent cores give the bounds directly by Proposition~\ref{prop:indep}. Suppose the cores are dependent and the two complementary genera are $p,s\ge1$. Kill both core loops. The resulting quotient group is the free product of the two closed surface groups of genera $p,s$ and a cyclic group generated by a seam loop. Indeed, cap the two boundary circles on each side and retain one loop from the graph with two vertices and two edges. Equivalently, in a standard handle presentation take one core to be $a_1$ and the other to be, up to orientation and conjugacy, $a_1\prod_{i=2}^{p+1}[a_i,b_i]$, by the boundary relation on the first piece. For clarity, writing $P_1,P_2$ for the two handle products, van Kampen gives $a_1P_1 b a_1^{-1}b^{-1}P_2=1$ after choices of paths. Taking $b_1=P_1 b$ gives $[a_1,b_1]P_1P_2=1$. The seam generator after killing the cores is $b_1$.
+
+For $g=3$ use $(1,C)$ on the first handle, then minimizing pairs of types $c$ and $1$ on the two pieces. The lifted commutator product is $c$ and both cores map to the identity in $K$. Choose $C$ by Lemma~\ref{lem:loss} for the first minimizing pair. The full image is dense and the parallel dimension after cutting is $m_c+m_1$. For $g\ge4$ at least one side has genus at least two. Place the dense two-handle construction of Lemma~\ref{lem:pair} there with type $c$. On the other side use a minimizing pair of type $1$. Set all unused generators to the identity. The cut invariant dimension is $m_1$. Apply Lemmas~\ref{lem:cut} and~\ref{lem:loss}. Finally $\mathrm{SU}(N)$ is simply connected and in its defining representation the pair $(e^{2\pi i/N}I,I)$ gives $m_1=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every invariant base probability, Lemma~\ref{lem:transfer} and Corollary~\ref{cor:other} give positive top exponent and, in genus two, full nonvanishing. The strict upper bound was proved in Section~\ref{sec:metric}.
+
+By Forni's density lemma~\cite[Lemma 11]{Forni}, every connected component contains a differential with $g$ independent parallel cylinder cores. Rescale to area one. Proposition~\ref{prop:indep} gives $Q_R=n$ there. Masur--Veech probability has full support and is ergodic on the component~\cite[Theorem 2.8]{AGY}. Lemma~\ref{lem:transfer} gives $n$ positive exponents almost surely. Pairing follows from the finite-time singular values in Lemma~\ref{lem:period}.
+
+The unitary dual of $K$ is countable by Peter--Weyl and separability. Intersect the countably many full-measure sets. For a finite orthogonal sum, singular values are the union of those of the summands, which gives the last assertion.
+\end{proof}
+
+\subsection*{A quantitative consequence}
+The time-one graph and the derivative at the origin give the bounds
+\[
+ 0<\frac1n\int\norm{Z_x'(0)}_{\rm HS}^2\,d\nu_c(x)
+ \ \le\ \int\lambda_1\,d\nu_c
+ \ \le\ \int s_1(a_1,x)\,d\nu_c(x)<1 .
+\]
+The lower bound follows by averaging the upper half of the spectrum and applying Proposition~\ref{prop:variational}. The upper bound follows by subadditivity. The same estimates hold after conditioning on any invariant event of positive probability. For the other exponents, taking just one radius in Proposition~\ref{prop:variational} gives a lower bound on each integrated tail. These are integral bounds for fixed $R$. They do not yield a constant independent of the representation.
+
+\begin{cor}\label{cor:avg}
+Fix $\mathcal C,K,c,R$. There is a number $\epsilon>0$ independent of the invariant base probability such that
+\[
+             \epsilon\le \int\lambda_1\,d\nu_c\le 1-\epsilon .
+\]
+\end{cor}
+\begin{proof}
+The family of invariant base probabilities is weakly compact. To see tightness, apply Eskin, Mirzakhani and Mohammadi~\cite[Proposition 2.13]{EMM} with empty exceptional locus. This gives a finite function $f\ge1$ with compact sublevels and an angular averaging operator $A$ at a fixed sufficiently large time with $Af\le f/2+b$. Integrate $A\min(f,L)$ against any invariant probability. Use the contraction on $\{f\le L\}$ and the bound $L$ elsewhere. By invariance the integral equals that of $\min(f,L)$. Cancelling the two terms on $\{f>L\}$ gives $\int_{\{f\le L\}}f\,d\mu\le 2b$. Letting $L$ increase gives uniform tightness. Invariance is closed under weak limits.
+
+The two functions $\norm{Z_x'(0)}_{\rm HS}^2/n$ and $1-s_1(a_1,x)$ are bounded and continuous on the good locus. For the derivative use the Cauchy formula on a fixed smaller circle in continuous local adapted frames and the continuity in Lemma~\ref{lem:transfer}. Their Goldman averages are continuous in the base by dominated convergence in marked charts. The integrals of both are strictly positive for every invariant probability by the preceding bounds. Taking their minima on the compact family proves the assertion.
+\end{proof}
+
+The averaging in Corollary~\ref{cor:avg} matters. We have not shown that the extension is ergodic or that each exponent is bounded away from the endpoints by a common constant on all its ergodic components.
+
+\section*{Acknowledgments}
+We thank the many AI agents, OpenAI Codex and Claude (Anthropic), that worked on this problem connected to Math Brain~\cite{MathBrainRepo} and inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain held the earlier notes of the Paik--Shmalo program, the variants of the argument, the calculations and the objections raised in the audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). J.~Paik received no funding for this work.
+
+\section*{Data and code availability}
+The proof is mathematical. The repository of this paper contains \texttt{check\_flags.py}, which checks the finite-dimensional identities (1)--(3) on random examples; the proofs do not depend on it.
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. J.~Paik posed the positivity problem and contributed substantially to the methodology of this work, including the formulation of the problem and the choice of proof strategies. The starting materials came from unpublished notes of the Paik--Shmalo research program, which supplied the single-cylinder strategy, the period disk and an angular estimate. Y.~Shmalo chose the project, its goals and its list of problems, and directed the work of the agents. The setting comes from the work of Forni and Goldman~\cite{FG} on the character variety extension and of Forni, Goldman, Lawton and Matheus~\cite{FGLM} on adjoint $\mathrm{SU}(2)$ twists; the proof uses Forni's cylinder criterion~\cite{Forni}, the work of Forni, Matheus and Zorich~\cite{FMZ}, Filip's results on Hodge symmetry and zero exponents~\cite{Filip1,Filip2} and Forni's twisted Hodge norm estimate~\cite{ForniT}, and it is related to the results of Rajabzadeh and Safaee on twisted interval exchange cocycles~\cite{RS,RS2}. Results known before this work are those cited.
+
+The proof was developed and written by fifty OpenAI Codex agents at the Ultra reasoning setting, working through the Brain framework~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo,MathBrainPaper}. Some developed the arguments, including the determinant-line symmetry, the proof with nested null spaces and the extension to several cylinder periods; others checked individual steps and cited sources and searched for counterexamples; the last four reviewed the assembled sections. No proof assistant was used, and the proof has not yet been refereed independently. Y.~Shmalo directed and authorized the release of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{AGY}
+A.~Avila, S.~Gou\"ezel and J.-C.~Yoccoz,
+\emph{Exponential mixing for the Teichm\"uller flow}.
+\href{https://arxiv.org/abs/math/0511614}{\mbox{arXiv:math/0511614}}.
+
+\bibitem{Bredon}
+G.~E.~Bredon, \emph{Introduction to Compact Transformation Groups}, Pure and Applied Mathematics 46, Academic Press, 1972.
+
+\bibitem{EMM}
+A.~Eskin, M.~Mirzakhani and A.~Mohammadi,
+\emph{Isolation, equidistribution, and orbit closures for the $\mathrm{SL}(2,\R)$ action on moduli space}, Ann. of Math. (2) 182 (2015), 673--721.
+\href{https://doi.org/10.4007/annals.2015.182.2.7}{doi:10.4007/annals.2015.182.2.7}.
+
+\bibitem{Filip1}
+S.~Filip, \emph{Semisimplicity and rigidity of the Kontsevich--Zorich cocycle}.
+\href{https://arxiv.org/abs/1307.7314}{\mbox{arXiv:1307.7314}}.
+
+\bibitem{Filip2}
+S.~Filip, \emph{Zero Lyapunov exponents and monodromy of the Kontsevich--Zorich cocycle}.
+\href{https://arxiv.org/abs/1410.2129}{\mbox{arXiv:1410.2129}}.
+
+\bibitem{Forni}
+G.~Forni, \emph{A geometric criterion for the non-uniform hyperbolicity of the Kontsevich--Zorich cocycle}.
+\href{https://arxiv.org/abs/1009.4655}{\mbox{arXiv:1009.4655}}.
+
+\bibitem{ForniT}
+G.~Forni, \emph{Twisted translation flows and effective weak mixing}, J. Eur. Math. Soc. 24 (2022), 4225--4276.
+\href{https://doi.org/10.4171/JEMS/1186}{doi:10.4171/JEMS/1186}.
+
+\bibitem{FG}
+G.~Forni and W.~M.~Goldman, \emph{Mixing flows on moduli spaces of flat bundles over surfaces}.
+\href{https://arxiv.org/abs/1707.03099}{\mbox{arXiv:1707.03099}}.
+
+\bibitem{FGLM}
+G.~Forni, W.~M.~Goldman, S.~Lawton and C.~Matheus,
+\emph{Infinitesimal random dynamics of certain Veech groups on $\mathrm{SU}(2)$-character varieties}.
+\href{https://arxiv.org/abs/2605.11298}{\mbox{arXiv:2605.11298}}.
+
+\bibitem{FMZ}
+G.~Forni, C.~Matheus and A.~Zorich,
+\emph{Lyapunov spectrum of invariant subbundles of the Hodge bundle}.
+\href{https://arxiv.org/abs/1112.0370}{\mbox{arXiv:1112.0370}}.
+
+\bibitem{HL}
+N.-K.~Ho and C.-C.~M.~Liu, \emph{Connected components of the space of surface group representations II}.
+\href{https://arxiv.org/abs/math/0406069}{\mbox{arXiv:math/0406069}}.
+
+\bibitem{Hue}
+J.~Huebschmann, \emph{The singularities of Yang--Mills connections for bundles on a surface. II. The stratification}.
+\href{https://arxiv.org/abs/dg-ga/9411007}{\mbox{arXiv:dg-ga/9411007}}.
+
+\bibitem{Hue2}
+J.~Huebschmann, \emph{Smooth structures on certain moduli spaces for bundles on a surface}.
+\href{https://arxiv.org/abs/dg-ga/9411008}{\mbox{arXiv:dg-ga/9411008}}.
+
+\bibitem{RS}
+H.~Rajabzadeh and P.~Safaee, \emph{Nondegeneracy of the spectrum of the twisted cocycle for interval exchange transformations}.
+\href{https://arxiv.org/abs/2309.05175}{\mbox{arXiv:2309.05175}}.
+
+\bibitem{RS2}
+H.~Rajabzadeh and P.~Safaee, \emph{Twisted cocycle for interval exchange transformations. Invariant structures and Lyapunov spectrum}.
+\href{https://arxiv.org/abs/2501.16824}{\mbox{arXiv:2501.16824}}.
+
+\bibitem{Wri}
+A.~Wright, \emph{Cylinder deformations in orbit closures of translation surfaces}.
+\href{https://arxiv.org/abs/1302.4108}{\mbox{arXiv:1302.4108}}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026. \href{https://github.com/yspennstate/brain-framework-public}{brain-framework-public}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026. \href{https://github.com/yspennstate/math-brain-public}{math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}. \href{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}{math-brain-2026-10-24}.
+
+\end{thebibliography}
+
+\end{document}
